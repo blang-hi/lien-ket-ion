@@ -1105,6 +1105,64 @@ td {
         </div>
       </div>
     </section>
+<!-- SLIDE BỔ SUNG: VIDEO NUÔI TINH THỂ -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="kicker">14+ · KHÁM PHÁ THỰC TẾ</div>
+    <h2>Video: Hành trình nuôi tinh thể</h2>
+
+    <p>
+      Từ những chất tan trong dung dịch, các hạt có thể
+      sắp xếp thành cấu trúc tinh thể khi điều kiện thích hợp.
+      Hãy quan sát quá trình phát triển của tinh thể phèn chua!
+    </p>
+
+    <div class="card blue" style="padding:12px">
+      <div style="
+        position:relative;
+        width:100%;
+        aspect-ratio:16/9;
+        overflow:hidden;
+        border-radius:15px;
+        background:#EAF4FC;
+      ">
+        <iframe
+          width="100%"
+          height="100%"
+          src="https://www.youtube.com/embed/VIDEO_ID"
+          title="Video quá trình nuôi tinh thể"
+          frameborder="0"
+          allowfullscreen
+          style="position:absolute;inset:0">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card green">
+        <h3>🔬 Quan sát</h3>
+        <p>
+          Tinh thể dần hình thành và phát triển khi các hạt
+          trong dung dịch kết tinh.
+        </p>
+      </div>
+      <div class="card purple">
+        <h3>💡 Liên hệ</h3>
+        <p>
+          Trong tinh thể ion, các ion được sắp xếp có trật tự
+          trong không gian.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p>
+        <b>Câu hỏi:</b> Vì sao các hạt trong tinh thể có thể
+        tạo thành một cấu trúc có trật tự?
+      </p>
+    </div>
+  </div>
+</section>
 
     <!-- SLIDE 15 -->
     <section class="slide">
