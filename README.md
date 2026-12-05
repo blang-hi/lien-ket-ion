@@ -4,1561 +4,1275 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bài 11 - Liên kết ion | Hóa học 10</title>
+<title>ION — The Invisible Force | Chemistry 10</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --green: #91C9AD;
-  --green-dark: #438B6A;
-  --blue: #9CCCEB;
-  --blue-dark: #4E8FB8;
-  --purple: #B9A6DF;
-  --purple-dark: #8066B3;
-  --ink: #30445A;
-  --muted: #718398;
-  --white: #FFFFFF;
-  --bg: #F2F9FF;
-  --line: #DFEAF2;
-  --shadow: 0 12px 35px rgba(75, 111, 145, .10);
+:root{
+  --bg:#F1F8FF;
+  --ink:#243B53;
+  --muted:#71869B;
+  --green:#8BC9A8;
+  --green2:#DDF3E5;
+  --greenDark:#397C5C;
+  --blue:#8FC6E9;
+  --blue2:#DDEFFC;
+  --blueDark:#397FA9;
+  --purple:#B8A4E2;
+  --purple2:#EEE7FA;
+  --purpleDark:#795CA8;
+  --white:#FFFFFF;
+  --shadow:0 24px 70px rgba(66,105,140,.13);
 }
 
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  color: var(--ink);
+body{
+  font-family:'Be Vietnam Pro',sans-serif;
+  color:var(--ink);
   background:
-    radial-gradient(circle at 10% 10%, rgba(207, 238, 222, .35), transparent 32%),
-    radial-gradient(circle at 90% 85%, rgba(218, 211, 246, .28), transparent 34%),
-    #F2F9FF;
-  min-height: 100vh;
-  overflow: hidden;
+    radial-gradient(circle at 10% 15%,rgba(203,238,218,.45),transparent 28%),
+    radial-gradient(circle at 90% 80%,rgba(207,224,250,.55),transparent 30%),
+    var(--bg);
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.presentation {
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding: 18px 24px 14px;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 14px;
-}
-
-.brand-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, var(--green), var(--blue));
-  display: grid;
-  place-items: center;
-  color: white;
-  font-size: 20px;
-}
-
-.top-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.small-btn {
-  border: 1px solid var(--line);
-  background: white;
-  color: var(--ink);
-  border-radius: 12px;
-  padding: 9px 13px;
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: 0 3px 10px rgba(75,111,145,.05);
-}
-
-.small-btn:hover {
-  transform: translateY(-2px);
-}
-
-.progress-track {
-  height: 5px;
-  background: #E3EDF4;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 15px;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 5%;
-  background: linear-gradient(90deg, var(--green), var(--blue), var(--purple));
-  border-radius: 10px;
-  transition: width .35s ease;
-}
-
-.stage {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-}
-
-.slide {
-  display: none;
-  height: 100%;
-  overflow-y: auto;
-  padding: clamp(16px, 3vw, 38px);
-  background: rgba(255,255,255,.88);
-  border: 1px solid rgba(220,234,243,.9);
-  border-radius: 25px;
-  box-shadow: var(--shadow);
-  animation: appear .4s ease;
-}
-
-.slide.active {
-  display: block;
-}
-
-@keyframes appear {
-  from {opacity: 0; transform: translateY(10px);}
-  to {opacity: 1; transform: translateY(0);}
-}
-
-.slide-inner {
-  max-width: 1120px;
-  min-height: 100%;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.kicker {
-  color: var(--green-dark);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-h1, h2, h3, p {
-  margin-top: 0;
-}
-
-h1 {
-  font-family: 'Nunito', sans-serif;
-  font-size: clamp(38px, 6vw, 72px);
-  line-height: 1.08;
-  margin-bottom: 18px;
-  font-weight: 900;
-}
-
-h2 {
-  font-family: 'Nunito', sans-serif;
-  font-size: clamp(27px, 4vw, 43px);
-  line-height: 1.15;
-  margin-bottom: 15px;
-  font-weight: 900;
-}
-
-h3 {
-  font-size: 17px;
-  margin-bottom: 9px;
-}
-
-p {
-  line-height: 1.75;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.subtitle {
-  font-size: clamp(15px, 2vw, 19px);
-  max-width: 720px;
-}
-
-.highlight {
-  color: var(--green-dark);
-}
-
-.purple-text {
-  color: var(--purple-dark);
-}
-
-.blue-text {
-  color: var(--blue-dark);
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 30px;
-  background: #EAF5EF;
-  color: var(--green-dark);
-  font-size: 11px;
-  font-weight: 800;
-  margin: 3px;
-}
-
-.tag.blue {
-  background: #EAF4FC;
-  color: var(--blue-dark);
-}
-
-.tag.purple {
-  background: #F0ECFA;
-  color: var(--purple-dark);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.grid.three {
-  grid-template-columns: repeat(3, minmax(0,1fr));
-}
-
-.card {
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 19px;
-  padding: 19px;
-  box-shadow: 0 5px 18px rgba(75,111,145,.05);
-}
-
-.card.green {
-  background: #F0F8F3;
-  border-color: #DCEFE3;
-}
-
-.card.blue {
-  background: #F0F7FC;
-  border-color: #DDECF6;
-}
-
-.card.purple {
-  background: #F5F1FB;
-  border-color: #E9E0F6;
-}
-
-.card-icon {
-  font-size: 27px;
-  margin-bottom: 10px;
-}
+button{font:inherit;cursor:pointer}
 
-.card p:last-child {
-  margin-bottom: 0;
+#app{
+  width:100vw;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  padding:14px 22px 12px;
+  gap:10px;
 }
 
-.formula {
-  font-family: 'Nunito', sans-serif;
-  font-size: clamp(21px, 3vw, 30px);
-  font-weight: 900;
-  color: var(--blue-dark);
-  background: #EDF6FC;
-  border-radius: 15px;
-  padding: 14px 18px;
-  display: inline-block;
-  margin: 8px 0;
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
 }
 
-.callout {
-  border-left: 4px solid var(--green);
-  background: #F0F8F3;
-  padding: 15px 18px;
-  border-radius: 0 14px 14px 0;
-  margin-top: 16px;
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  font-size:12px;
 }
 
-.callout p {
-  margin: 0;
+.logo-mark{
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  color:white;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--greenDark),var(--blueDark),var(--purpleDark));
+  box-shadow:0 5px 16px rgba(80,130,160,.2);
+  font-size:18px;
 }
 
-.callout.purple {
-  border-color: var(--purple);
-  background: #F5F1FB;
-}
-
-.callout.blue {
-  border-color: var(--blue);
-  background: #F0F7FC;
-}
-
-.big-number {
-  font-family: 'Nunito', sans-serif;
-  font-size: 42px;
-  font-weight: 900;
-  color: var(--green-dark);
-}
-
-ul.clean {
-  padding-left: 20px;
-  color: var(--muted);
-  line-height: 1.9;
-  font-size: 14px;
-}
-
-ul.clean li::marker {
-  color: var(--green-dark);
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  align-items: center;
-  gap: 25px;
-}
-
-.hero-art {
-  min-height: 300px;
-  border-radius: 28px;
-  background: linear-gradient(145deg, #EAF7F0, #EAF4FC 55%, #F1ECFA);
-  display: grid;
-  place-items: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.orbit {
-  width: 210px;
-  height: 210px;
-  border: 2px dashed rgba(95,145,166,.4);
-  border-radius: 50%;
-  position: relative;
-  animation: spin 22s linear infinite;
-}
-
-.orbit:before, .orbit:after {
-  content: "";
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  background: var(--green);
-  border-radius: 50%;
-  top: 20px;
-  left: 25px;
-}
-
-.orbit:after {
-  background: var(--purple);
-  top: auto;
-  left: auto;
-  bottom: 24px;
-  right: 16px;
-}
-
-.nucleus {
-  width: 74px;
-  height: 74px;
-  background: linear-gradient(135deg, var(--green), var(--blue));
-  border-radius: 50%;
-  position: absolute;
-  display: grid;
-  place-items: center;
-  color: white;
-  font-weight: 900;
-  font-size: 21px;
-  box-shadow: 0 8px 25px rgba(76,143,125,.25);
-}
-
-@keyframes spin {
-  to {transform: rotate(360deg);}
-}
-
-.atom-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin: 20px 0;
-}
-
-.atom {
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  font-weight: 900;
-  color: var(--ink);
-  position: relative;
-  font-size: 18px;
-}
-
-.atom small {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.atom.na {
-  background: radial-gradient(circle, #DDF1E4, #A9D6BB);
-}
-
-.atom.cl {
-  background: radial-gradient(circle, #E4EAFB, #B9C8EE);
-}
-
-.atom.ion {
-  background: radial-gradient(circle, #EDE5FA, #C7B5E8);
-}
+.top-right{display:flex;gap:8px;align-items:center}
 
-.arrow {
-  font-size: 27px;
-  color: var(--purple-dark);
-  font-weight: 900;
+.top-btn{
+  border:1px solid #DCE8F1;
+  background:rgba(255,255,255,.75);
+  border-radius:11px;
+  padding:8px 12px;
+  color:var(--ink);
+  font-size:11px;
+  font-weight:800;
 }
 
-.electron {
-  width: 20px;
-  height: 20px;
-  background: #F1B85D;
-  border: 3px solid white;
-  border-radius: 50%;
-  display: inline-block;
-  vertical-align: middle;
-  box-shadow: 0 2px 6px rgba(0,0,0,.1);
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.step {
-  background: #F5F9FC;
-  padding: 16px;
-  border-radius: 17px;
-  border: 1px solid var(--line);
-}
-
-.step-number {
-  width: 30px;
-  height: 30px;
-  background: var(--purple);
-  color: white;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  margin-bottom: 10px;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  margin-top: 15px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  min-width: 500px;
-  background: white;
-  border-radius: 15px;
-  overflow: hidden;
-}
-
-th, td {
-  text-align: left;
-  padding: 13px 15px;
-  border-bottom: 1px solid var(--line);
-}
-
-th {
-  background: #EAF4F8;
-  color: var(--blue-dark);
-}
-
-td {
-  color: var(--muted);
-}
+.top-btn:hover{background:white;transform:translateY(-2px)}
 
-.lattice {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  max-width: 400px;
-  margin: 20px auto;
-  padding: 22px;
-  background: #F0F7FC;
-  border-radius: 20px;
+.progress{
+  height:4px;
+  background:#DFEAF2;
+  border-radius:20px;
+  overflow:hidden;
+  flex-shrink:0;
 }
 
-.lattice span {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  font-weight: 900;
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--greenDark),var(--blueDark),var(--purpleDark));
+  transition:width .5s ease;
 }
 
-.lattice span:nth-child(odd) {
-  background: #B7DCC6;
-  color: #376B51;
+.viewport{
+  position:relative;
+  flex:1;
+  min-height:0;
+  width:100%;
+  max-width:1500px;
+  margin:auto;
+  aspect-ratio:16/9;
 }
 
-.lattice span:nth-child(even) {
-  background: #C8B9E7;
-  color: #68518F;
+.slide{
+  display:none;
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  border-radius:25px;
+  background:rgba(255,255,255,.91);
+  border:1px solid rgba(216,232,243,.9);
+  box-shadow:var(--shadow);
+  padding:clamp(20px,3.3vw,52px);
 }
 
-.quiz-question {
-  background: #F5F9FC;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  padding: 16px;
-  margin: 12px 0;
+.slide.active{
+  display:flex;
+  animation:slideIn .55s cubic-bezier(.2,.8,.2,1) both;
 }
 
-.quiz-question h3 {
-  font-size: 14px;
+.slide.exit{
+  animation:slideOut .25s ease both;
 }
 
-.option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 11px 13px;
-  margin: 7px 0;
-  border-radius: 11px;
-  border: 1px solid #E1EAF0;
-  background: white;
-  color: var(--ink);
-  font-size: 13px;
-  transition: .2s;
+@keyframes slideIn{
+  from{opacity:0;transform:translateX(35px) scale(.985)}
+  to{opacity:1;transform:translateX(0) scale(1)}
 }
-
-.option:hover {
-  border-color: var(--blue);
-  background: #F0F7FC;
-}
-
-.option.selected {
-  border-color: var(--purple);
-  background: #F3EFFA;
+@keyframes slideOut{
+  to{opacity:0;transform:translateX(-25px)}
 }
 
-.option.correct {
-  border-color: #80BD9B;
-  background: #EAF6EF;
+.inner{
+  width:100%;
+  height:100%;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  z-index:2;
 }
 
-.option.wrong {
-  border-color: #E5A5A5;
-  background: #FFF0F0;
+.eyebrow{
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--greenDark);
+  font-weight:900;
+  margin-bottom:12px;
 }
 
-.feedback {
-  font-size: 12px;
-  font-weight: 700;
-  margin-top: 8px;
-}
+h1,h2,h3,p{margin-top:0}
 
-.quiz-result {
-  padding: 17px;
-  border-radius: 16px;
-  background: #F0F8F3;
-  display: none;
-  margin-top: 15px;
-  font-weight: 800;
-  color: var(--green-dark);
+h1,h2{
+  font-family:'Nunito',sans-serif;
+  font-weight:900;
+  letter-spacing:-1.5px;
 }
 
-.footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 12px;
-  gap: 12px;
+h1{
+  font-size:clamp(42px,6.5vw,90px);
+  line-height:.98;
+  margin-bottom:18px;
 }
 
-.slide-count {
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 800;
+h2{
+  font-size:clamp(28px,4vw,52px);
+  line-height:1.05;
+  margin-bottom:14px;
 }
 
-.nav-buttons {
-  display: flex;
-  gap: 8px;
-}
+h3{font-size:clamp(13px,1.3vw,18px);margin-bottom:8px}
 
-.nav-btn {
-  border: none;
-  padding: 10px 17px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 800;
-  background: #EAF4F8;
-  color: var(--blue-dark);
+p{
+  color:var(--muted);
+  font-size:clamp(11px,1.15vw,15px);
+  line-height:1.75;
+  margin-bottom:10px;
 }
 
-.nav-btn.primary {
-  color: white;
-  background: linear-gradient(135deg, var(--green-dark), var(--blue-dark));
-}
+.green-text{color:var(--greenDark)}
+.blue-text{color:var(--blueDark)}
+.purple-text{color:var(--purpleDark)}
 
-.nav-btn:disabled {
-  opacity: .4;
-  cursor: not-allowed;
+.lead{
+  font-size:clamp(14px,1.55vw,20px);
+  max-width:650px;
 }
 
-.slide-dots {
-  display: flex;
-  gap: 5px;
-  justify-content: center;
-  align-items: center;
+.mini{
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:.4px;
 }
 
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 20px;
-  background: #D8E4EC;
-  transition: .2s;
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border-radius:50px;
+  padding:7px 12px;
+  background:var(--green2);
+  color:var(--greenDark);
+  font-size:10px;
+  font-weight:900;
+  margin:3px;
 }
 
-.dot.active {
-  width: 19px;
-  background: var(--purple);
-}
+.pill.blue{background:var(--blue2);color:var(--blueDark)}
+.pill.purple{background:var(--purple2);color:var(--purpleDark)}
 
-.note {
-  font-size: 11px;
-  color: #91A0AE;
-  margin-top: 12px;
+.accent-line{
+  width:55px;height:4px;
+  border-radius:10px;
+  background:linear-gradient(90deg,var(--green),var(--blue),var(--purple));
+  margin:12px 0 18px;
 }
-
-@media (max-width: 700px) {
-  .presentation {
-    padding: 10px;
-  }
-
-  .topbar {
-    margin-bottom: 8px;
-  }
-
-  .brand {
-    font-size: 11px;
-  }
-
-  .small-btn {
-    padding: 8px;
-    font-size: 10px;
-  }
-
-  .slide {
-    padding: 20px 16px;
-    border-radius: 18px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-art {
-    min-height: 190px;
-  }
-
-  .orbit {
-    width: 145px;
-    height: 145px;
-  }
-
-  .grid, .grid.three {
-    grid-template-columns: 1fr;
-  }
-
-  .steps {
-    grid-template-columns: 1fr;
-  }
-
-  .footer {
-    flex-wrap: wrap;
-  }
 
-  .slide-dots {
-    display: none;
-  }
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:center;
+}
+
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.panel{
+  background:#F6FAFD;
+  border:1px solid #E2EDF4;
+  border-radius:20px;
+  padding:clamp(13px,1.7vw,23px);
+  min-width:0;
+}
+
+.panel.green{background:#F0F8F3;border-color:#DDEFE3}
+.panel.blue{background:#F0F7FC;border-color:#DDECF6}
+.panel.purple{background:#F5F1FB;border-color:#E8E0F5}
+
+.panel-icon{
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  border-radius:14px;
+  font-size:21px;
+  margin-bottom:12px;
+  background:var(--green2);
+}
+.panel.blue .panel-icon{background:var(--blue2)}
+.panel.purple .panel-icon{background:var(--purple2)}
+
+.big-equation{
+  display:inline-block;
+  font-family:'Nunito',sans-serif;
+  font-size:clamp(22px,3vw,38px);
+  font-weight:900;
+  letter-spacing:.5px;
+  background:linear-gradient(110deg,#E8F5ED,#EAF4FC,#F1ECFA);
+  padding:13px 20px;
+  border-radius:16px;
+  color:var(--ink);
+  margin:10px 0;
+}
+
+.callout{
+  background:#F0F8F3;
+  border-left:4px solid var(--green);
+  border-radius:0 14px 14px 0;
+  padding:12px 16px;
+  margin-top:14px;
+}
+.callout.blue{background:#F0F7FC;border-color:var(--blue)}
+.callout.purple{background:#F5F1FB;border-color:var(--purple)}
+.callout p{margin:0}
+
+.hero{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:24px;
+  align-items:center;
+  height:100%;
+}
+
+.hero-art{
+  height:100%;
+  min-height:240px;
+  position:relative;
+  overflow:hidden;
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 50% 50%,#FFFFFF 0,#EDF7F8 35%,#E8F0FC 100%);
+  display:grid;
+  place-items:center;
+}
+
+.hero-art:before,.hero-art:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(107,158,179,.2);
+  border-radius:50%;
+  width:70%;aspect-ratio:1;
+  animation:orbit 18s linear infinite;
+}
+.hero-art:after{
+  width:90%;
+  animation-direction:reverse;
+}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+.hero-core{
+  width:clamp(85px,11vw,150px);
+  aspect-ratio:1;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--green),var(--blue),var(--purple));
+  color:white;
+  font-family:'Nunito';
+  font-weight:900;
+  font-size:clamp(24px,3vw,42px);
+  box-shadow:0 15px 45px rgba(96,151,166,.28);
+  animation:float 3s ease-in-out infinite;
+  z-index:2;
+}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+.floating{
+  position:absolute;
+  border-radius:50%;
+  animation:float 4s ease-in-out infinite;
+}
+.f1{width:17px;height:17px;background:var(--green);top:20%;left:22%}
+.f2{width:12px;height:12px;background:var(--purple);right:20%;top:24%;animation-delay:.7s}
+.f3{width:22px;height:22px;background:var(--blue);bottom:20%;left:25%;animation-delay:1.2s}
+.f4{width:10px;height:10px;background:#E7B86E;bottom:22%;right:22%;animation-delay:1.8s}
+
+.reveal{
+  animation:reveal .7s both;
+}
+.reveal:nth-child(2){animation-delay:.12s}
+.reveal:nth-child(3){animation-delay:.24s}
+.reveal:nth-child(4){animation-delay:.36s}
+@keyframes reveal{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.atom-scene{
+  min-height:240px;
+  border-radius:22px;
+  background:linear-gradient(140deg,#EEF8F1,#EFF6FC,#F4F0FB);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.atom-orbit{
+  width:170px;height:170px;
+  border:2px dashed #A8C9D0;
+  border-radius:50%;
+  position:absolute;
+  animation:orbit 14s linear infinite;
+}
+.atom-orbit:before{
+  content:"";
+  width:15px;height:15px;
+  background:#EABF70;
+  border-radius:50%;
+  position:absolute;
+  left:25px;top:18px;
+}
+.atom-nucleus{
+  width:65px;height:65px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  color:white;
+  display:grid;place-items:center;
+  font-weight:900;
+  font-size:19px;
+  z-index:1;
+  box-shadow:0 8px 22px #A7D6C0;
+}
+
+.transfer-scene{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:12px;
+  background:linear-gradient(120deg,#F0F8F3,#F0F7FC,#F5F1FB);
+  padding:20px;
+  border-radius:22px;
+  min-height:210px;
+}
+.atom-bubble{
+  width:clamp(85px,10vw,130px);
+  aspect-ratio:1;
+  margin:auto;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  border-radius:50%;
+  font-family:'Nunito';
+  font-size:25px;
+  font-weight:900;
+  position:relative;
+}
+.atom-bubble small{display:block;font:700 10px 'Be Vietnam Pro'}
+.sodium{background:radial-gradient(circle,#E0F3E7,#9FD2B4)}
+.chlorine{background:radial-gradient(circle,#E3EDFC,#AACBE8)}
+.transfer-arrow{font-size:32px;color:var(--purpleDark);font-weight:900}
+.e-dot{
+  width:17px;height:17px;
+  background:#EAB85E;
+  border:3px solid white;
+  border-radius:50%;
+  position:absolute;
+  top:20%;right:12%;
+  box-shadow:0 2px 7px #B7A06C;
+}
+.transfer-scene.playing .e-dot{
+  animation:electronFly 1.4s ease-in-out forwards;
+}
+@keyframes electronFly{
+  0%{transform:translate(0,0);opacity:1}
+  50%{transform:translate(90px,-15px) scale(1.3)}
+  100%{transform:translate(145px,10px);opacity:0}
+}
+
+.action-btn{
+  border:0;
+  border-radius:12px;
+  padding:11px 17px;
+  color:white;
+  background:linear-gradient(120deg,var(--greenDark),var(--blueDark));
+  font-size:11px;
+  font-weight:900;
+  box-shadow:0 7px 20px rgba(77,132,133,.2);
+}
+.action-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.action-btn.secondary{
+  background:#EAEFF8;
+  color:var(--purpleDark);
+  box-shadow:none;
+}
+
+.cube-wrap{
+  height:250px;
+  display:grid;
+  place-items:center;
+  perspective:700px;
+  background:linear-gradient(135deg,#EFF8F3,#EDF5FC,#F3EFFA);
+  border-radius:22px;
+  overflow:hidden;
+}
+.cube{
+  width:125px;height:125px;
+  position:relative;
+  transform-style:preserve-3d;
+  animation:cubeSpin 13s linear infinite;
+}
+.face{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  gap:5px;
+  padding:7px;
+  background:rgba(255,255,255,.65);
+  border:1px solid rgba(116,156,183,.35);
+  backface-visibility:visible;
+}
+.face span{
+  display:grid;place-items:center;
+  border-radius:50%;
+  font-size:11px;font-weight:900;
+}
+.face span:nth-child(odd){background:#B7DCC6;color:#397C5C}
+.face span:nth-child(even){background:#C7B8E7;color:#6C559A}
+.front{transform:translateZ(62px)}
+.back{transform:rotateY(180deg) translateZ(62px)}
+.right{transform:rotateY(90deg) translateZ(62px)}
+.left{transform:rotateY(-90deg) translateZ(62px)}
+.topface{transform:rotateX(90deg) translateZ(62px)}
+.bottomface{transform:rotateX(-90deg) translateZ(62px)}
+@keyframes cubeSpin{
+  from{transform:rotateX(-20deg) rotateY(0)}
+  to{transform:rotateX(340deg) rotateY(360deg)}
+}
+
+.video-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:20px;
+  overflow:hidden;
+  background:#DDECF6;
+  box-shadow:0 12px 32px rgba(60,105,145,.12);
+}
+.video-frame iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  position:absolute;
+  inset:0;
+}
+
+.video-placeholder{
+  display:none;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#EAF6EF,#EAF4FC,#F1ECFA);
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+.quiz{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.question{
+  background:#F7FAFD;
+  border:1px solid #E1EBF2;
+  border-radius:17px;
+  padding:14px;
+}
+.question h3{font-size:12px;line-height:1.6}
+.answer{
+  display:block;
+  width:100%;
+  border:1px solid #E1EAF0;
+  background:white;
+  border-radius:10px;
+  padding:9px 11px;
+  text-align:left;
+  color:var(--ink);
+  font-size:11px;
+  margin-top:6px;
+  transition:.2s;
+}
+.answer:hover{background:#EEF6FC;border-color:var(--blue)}
+.answer.selected{background:#F1ECFA;border-color:var(--purple)}
+.answer.good{background:#EAF6EF;border-color:var(--green)}
+.answer.bad{background:#FFF0F0;border-color:#E3AAAA}
+.quiz-feedback{font-size:10px;font-weight:800;margin-top:8px}
+.result{
+  display:none;
+  background:linear-gradient(110deg,#EAF6EF,#EDF5FC,#F2EDFA);
+  padding:15px;
+  border-radius:15px;
+  margin-top:12px;
+  font-weight:900;
+  color:var(--greenDark);
+}
+
+.bottom{
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.slide-count{font-size:11px;color:var(--muted);font-weight:900}
+.dots{display:flex;gap:5px;align-items:center}
+.dot{
+  width:6px;height:6px;border-radius:9px;
+  background:#D8E5ED;
+  border:0;padding:0;
+}
+.dot.active{width:20px;background:var(--purple)}
+.nav{display:flex;gap:7px}
+.nav button{
+  border:0;border-radius:11px;
+  padding:9px 14px;
+  font-size:11px;font-weight:900;
+  background:#E9F2F8;color:var(--blueDark);
+}
+.nav .next{
+  background:linear-gradient(120deg,var(--greenDark),var(--blueDark));
+  color:white;
+}
+.nav button:disabled{opacity:.35;cursor:not-allowed}
+
+.decor{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  filter:blur(1px);
+  opacity:.55;
+}
+.decor.a{width:180px;height:180px;background:#DDF3E5;right:-65px;top:-70px}
+.decor.b{width:130px;height:130px;background:#E9E1F8;left:-60px;bottom:-65px}
+
+@media(max-width:760px){
+  #app{padding:8px;gap:7px}
+  .logo{font-size:9px}
+  .logo-mark{width:28px;height:28px}
+  .top-btn{font-size:9px;padding:7px}
+  .slide{padding:16px;border-radius:16px}
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:140px}
+  .grid3{gap:7px}
+  .panel{padding:10px;border-radius:13px}
+  .panel-icon{width:30px;height:30px;font-size:16px}
+  .bottom{gap:4px}
+  .dots{display:none}
+  .nav button{padding:8px 10px;font-size:9px}
+  .cube-wrap{height:170px}
+  .quiz{gap:7px}
+  .question{padding:9px}
+  .answer{font-size:9px;padding:7px}
+}
+
+@media(max-height:520px){
+  #app{padding:6px 12px;gap:5px}
+  .top{min-height:24px}
+  .logo-mark{width:25px;height:25px}
+  .slide{padding:14px 25px}
+  .hero-art{min-height:120px}
+  .cube-wrap{height:140px}
+  .atom-scene{min-height:140px}
+  .transfer-scene{min-height:130px;padding:10px}
+  h1{font-size:42px}
+  h2{font-size:27px;margin-bottom:8px}
+  p{line-height:1.5;margin-bottom:6px}
+  .panel{padding:10px}
 }
 </style>
 </head>
 
 <body>
-<div class="presentation">
+<div id="app">
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">⚛</div>
-      <div>CHEMISTRY 10 <span style="color:#91A0AE">/ BÀI 11</span></div>
+  <header class="top">
+    <div class="logo">
+      <div class="logo-mark">✦</div>
+      <span>ION <span style="color:#91A3B4">/ THE INVISIBLE FORCE</span></span>
     </div>
-    <div class="top-actions">
-      <button class="small-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
-      <button class="small-btn" onclick="goToSlide(0)">⌂ Trang đầu</button>
+    <div class="top-right">
+      <button class="top-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+      <button class="top-btn" onclick="go(0)">⌂ Trang đầu</button>
     </div>
   </header>
 
-  <div class="progress-track">
-    <div class="progress-fill" id="progress"></div>
-  </div>
+  <div class="progress"><div class="progress-fill" id="progress"></div></div>
 
-  <main class="stage">
+  <main class="viewport" id="viewport">
 
-    <!-- SLIDE 1 -->
+    <!-- 01 COVER -->
     <section class="slide active">
-      <div class="slide-inner">
+      <div class="decor a"></div><div class="decor b"></div>
+      <div class="inner">
         <div class="hero">
           <div>
-            <span class="tag">HÓA HỌC 10 · KẾT NỐI TRI THỨC</span>
-            <div class="kicker" style="margin-top:20px">CHUYÊN ĐỀ HÓA HỌC</div>
-            <h1>BÀI 11<br><span class="highlight">LIÊN KẾT ION</span></h1>
-            <p class="subtitle">Khám phá cách các nguyên tử hình thành ion, lực hút tĩnh điện và cấu trúc tinh thể ion trong thế giới vật chất.</p>
-            <div style="margin-top:22px">
-              <span class="tag">🌿 Cute</span>
-              <span class="tag blue">🔬 Modern</span>
-              <span class="tag purple">✨ Chemistry</span>
+            <span class="pill">CHEMISTRY 10 · KẾT NỐI TRI THỨC</span>
+            <div class="eyebrow reveal" style="margin-top:24px">THE SCIENCE OF ATTRACTION</div>
+            <h1 class="reveal">LIÊN KẾT<br><span class="green-text">ION.</span></h1>
+            <div class="accent-line reveal"></div>
+            <p class="lead reveal">Một thế giới vô hình được tạo nên bởi những hạt mang điện và lực hút tĩnh điện.</p>
+            <div class="reveal" style="margin-top:20px">
+              <span class="pill">01 · ATOM</span>
+              <span class="pill blue">02 · ION</span>
+              <span class="pill purple">03 · CRYSTAL</span>
             </div>
-            <p class="note">THỰC HIỆN: NHÓM ... · LỚP ...</p>
+            <p class="mini reveal" style="margin-top:25px">BÀI 11 · HÓA HỌC 10 · NHÓM ...</p>
           </div>
           <div class="hero-art">
-            <div class="orbit"></div>
-            <div class="nucleus">Na⁺</div>
+            <div class="floating f1"></div><div class="floating f2"></div>
+            <div class="floating f3"></div><div class="floating f4"></div>
+            <div class="hero-core">Na⁺</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 2 -->
+    <!-- 02 MYSTERY -->
     <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">01 · KHỞI ĐỘNG</div>
-        <h2>Tại sao muối ăn lại có thể tồn tại dưới dạng tinh thể?</h2>
-        <p>Muối ăn quen thuộc trong đời sống nhưng cấu tạo bên trong lại vô cùng thú vị. Những hạt rất nhỏ mang điện tích đã liên kết với nhau bằng lực hút tĩnh điện.</p>
-        <div class="grid three">
-          <div class="card green">
-            <div class="card-icon">🧂</div>
-            <h3>Muối ăn</h3>
-            <p>Thành phần chính là sodium chloride, có công thức NaCl.</p>
-          </div>
-          <div class="card blue">
-            <div class="card-icon">⚡</div>
-            <h3>Điện tích</h3>
-            <p>NaCl được cấu tạo từ các ion mang điện tích trái dấu.</p>
-          </div>
-          <div class="card purple">
-            <div class="card-icon">💎</div>
-            <h3>Tinh thể</h3>
-            <p>Các ion sắp xếp có trật tự trong không gian tạo nên mạng tinh thể.</p>
-          </div>
-        </div>
-        <div class="callout">
-          <p><b>Câu hỏi dẫn dắt:</b> Các ion được hình thành như thế nào và vì sao chúng có thể hút nhau?</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 3 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">02 · MỤC TIÊU</div>
-        <h2>Chúng ta sẽ khám phá những gì?</h2>
-        <div class="grid">
-          <div class="card green">
-            <div class="card-icon">⚛️</div>
-            <h3>1. Sự hình thành ion</h3>
-            <p>Giải thích quá trình nguyên tử nhường hoặc nhận electron để tạo thành ion.</p>
-          </div>
-          <div class="card blue">
-            <div class="card-icon">🧲</div>
-            <h3>2. Liên kết ion</h3>
-            <p>Trình bày bản chất lực hút tĩnh điện giữa các ion trái dấu.</p>
-          </div>
-          <div class="card purple">
-            <div class="card-icon">💎</div>
-            <h3>3. Tinh thể ion</h3>
-            <p>Mô tả cấu trúc mạng tinh thể và tính chất cơ bản của hợp chất ion.</p>
-          </div>
-          <div class="card green">
-            <div class="card-icon">🧪</div>
-            <h3>4. Vận dụng</h3>
-            <p>Viết quá trình tạo ion, xác định công thức và liên hệ thực tiễn.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 4 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">03 · KIẾN THỨC NỀN TẢNG</div>
-        <h2>Electron và lớp electron ngoài cùng</h2>
-        <p>Electron là hạt mang điện tích âm, chuyển động xung quanh hạt nhân. Các electron lớp ngoài cùng có vai trò quan trọng trong sự hình thành liên kết hóa học.</p>
-        <div class="grid three">
-          <div class="card green">
-            <div class="big-number">−1</div>
-            <h3>Electron</h3>
-            <p>Mang điện tích âm, kí hiệu e.</p>
-          </div>
-          <div class="card blue">
-            <div class="big-number">+1</div>
-            <h3>Proton</h3>
-            <p>Mang điện tích dương trong hạt nhân.</p>
-          </div>
-          <div class="card purple">
-            <div class="big-number">0</div>
-            <h3>Neutron</h3>
-            <p>Không mang điện, nằm trong hạt nhân.</p>
-          </div>
-        </div>
-        <div class="callout blue">
-          <p>Trong nguyên tử trung hòa về điện, số proton bằng số electron. Khi nguyên tử nhường hoặc nhận electron, nó trở thành ion.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 5 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">04 · SỰ HÌNH THÀNH ION</div>
-        <h2>Ion là gì?</h2>
-        <p>Ion là nguyên tử hoặc nhóm nguyên tử mang điện tích do sự nhường hoặc nhận electron.</p>
-        <div class="grid">
-          <div class="card green">
-            <div class="card-icon">➕</div>
-            <h3>Ion dương (cation)</h3>
-            <p>Được tạo thành khi nguyên tử nhường một hay nhiều electron.</p>
-            <div class="formula">Na → Na⁺ + e⁻</div>
-            <p>Ví dụ: Na⁺, Mg²⁺, Al³⁺.</p>
-          </div>
-          <div class="card purple">
-            <div class="card-icon">➖</div>
-            <h3>Ion âm (anion)</h3>
-            <p>Được tạo thành khi nguyên tử nhận một hay nhiều electron.</p>
-            <div class="formula">Cl + e⁻ → Cl⁻</div>
-            <p>Ví dụ: Cl⁻, O²⁻, S²⁻.</p>
-          </div>
-        </div>
-        <div class="callout">
-          <p><b>Lưu ý:</b> Khi tạo ion, số proton trong hạt nhân không thay đổi; chỉ có số electron thay đổi.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 6 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">05 · ION DƯƠNG</div>
-        <h2>Nguyên tử sodium nhường electron</h2>
-        <p>Nguyên tử Na có 11 electron, phân bố theo các lớp là 2, 8, 1. Sodium có xu hướng nhường 1 electron lớp ngoài cùng để tạo ion Na⁺.</p>
-        <div class="atom-row">
-          <div class="atom na">Na<small>2, 8, 1</small></div>
-          <div class="arrow">→</div>
-          <div style="text-align:center">
-            <span class="electron"></span>
-            <p style="font-size:11px">1 electron được nhường</p>
-          </div>
-          <div class="arrow">→</div>
-          <div class="atom ion">Na⁺<small>2, 8</small></div>
-        </div>
-        <div class="formula">Na → Na⁺ + e⁻</div>
-        <div class="callout">
-          <p>Na nhường 1 electron nên số electron giảm từ 11 xuống 10, trong khi điện tích hạt nhân vẫn là +11. Vì vậy ion thu được mang điện tích +1.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 7 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">06 · ION ÂM</div>
-        <h2>Nguyên tử chlorine nhận electron</h2>
-        <p>Nguyên tử Cl có 17 electron, phân bố 2, 8, 7. Chlorine nhận thêm 1 electron để lớp ngoài cùng đạt 8 electron.</p>
-        <div class="atom-row">
-          <div class="atom cl">Cl<small>2, 8, 7</small></div>
-          <div class="arrow">+</div>
-          <div style="text-align:center">
-            <span class="electron"></span>
-            <p style="font-size:11px">1 electron được nhận</p>
-          </div>
-          <div class="arrow">→</div>
-          <div class="atom ion">Cl⁻<small>2, 8, 8</small></div>
-        </div>
-        <div class="formula">Cl + e⁻ → Cl⁻</div>
-        <div class="callout purple">
-          <p>Cl nhận 1 electron nên có 18 electron, nhiều hơn số proton là 1 hạt. Vì vậy ion thu được mang điện tích −1.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 8 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">07 · SO SÁNH</div>
-        <h2>Ion dương và ion âm khác nhau thế nào?</h2>
-        <div class="table-wrap">
-          <table>
-            <tr><th>Tiêu chí</th><th>Ion dương</th><th>Ion âm</th></tr>
-            <tr><td>Quá trình hình thành</td><td>Nhường electron</td><td>Nhận electron</td></tr>
-            <tr><td>Số electron</td><td>Ít hơn nguyên tử ban đầu</td><td>Nhiều hơn nguyên tử ban đầu</td></tr>
-            <tr><td>Điện tích</td><td>Dương (+)</td><td>Âm (−)</td></tr>
-            <tr><td>Ví dụ</td><td>Na⁺, Mg²⁺, Al³⁺</td><td>Cl⁻, O²⁻, S²⁻</td></tr>
-          </table>
-        </div>
-        <div class="callout blue">
-          <p><b>Ghi nhớ:</b> Nhường electron → ion dương. Nhận electron → ion âm.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 9 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">08 · LIÊN KẾT ION</div>
-        <h2>Liên kết ion được hình thành như thế nào?</h2>
-        <p>Khi Na nhường electron cho Cl, hai ion Na⁺ và Cl⁻ được hình thành. Các ion trái dấu hút nhau bằng lực hút tĩnh điện.</p>
-        <div class="atom-row">
-          <div class="atom na">Na<small>nhường e⁻</small></div>
-          <div class="arrow">→</div>
-          <div class="atom ion">Na⁺<small>cation</small></div>
-          <div class="arrow">＋</div>
-          <div class="atom ion">Cl⁻<small>anion</small></div>
-        </div>
-        <div class="formula">Na⁺ + Cl⁻ → NaCl</div>
-        <div class="callout">
-          <p><b>Định nghĩa:</b> Liên kết ion là liên kết được hình thành bởi lực hút tĩnh điện giữa các ion mang điện tích trái dấu.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 10 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">09 · VÍ DỤ ĐIỂN HÌNH</div>
-        <h2>Sự hình thành hợp chất sodium chloride</h2>
-        <div class="steps">
-          <div class="step">
-            <div class="step-number">1</div>
-            <h3>Na nhường electron</h3>
-            <div class="formula">Na → Na⁺ + e⁻</div>
-            <p>Nguyên tử sodium tạo thành ion dương.</p>
-          </div>
-          <div class="step">
-            <div class="step-number">2</div>
-            <h3>Cl nhận electron</h3>
-            <div class="formula">Cl + e⁻ → Cl⁻</div>
-            <p>Nguyên tử chlorine tạo thành ion âm.</p>
-          </div>
-          <div class="step">
-            <div class="step-number">3</div>
-            <h3>Các ion hút nhau</h3>
-            <div class="formula">Na⁺ + Cl⁻</div>
-            <p>Lực hút tĩnh điện tạo nên liên kết ion.</p>
-          </div>
-        </div>
-        <div class="callout purple">
-          <p>Phương trình phản ứng tổng quát: <b>2Na + Cl₂ → 2NaCl</b>.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 11 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">10 · VÍ DỤ MỞ RỘNG</div>
-        <h2>Sự hình thành calcium chloride</h2>
-        <p>Calcium có 2 electron lớp ngoài cùng nên có thể nhường 2 electron để tạo Ca²⁺. Mỗi nguyên tử chlorine nhận 1 electron để tạo Cl⁻.</p>
-        <div class="grid">
-          <div class="card green">
-            <h3>Quá trình nhường electron</h3>
-            <div class="formula">Ca → Ca²⁺ + 2e⁻</div>
-          </div>
-          <div class="card purple">
-            <h3>Quá trình nhận electron</h3>
-            <div class="formula">2Cl + 2e⁻ → 2Cl⁻</div>
-          </div>
-        </div>
-        <div class="callout blue">
-          <p>Ion Ca²⁺ cần kết hợp với hai ion Cl⁻ để tổng điện tích bằng 0. Vì vậy công thức hợp chất là <b>CaCl₂</b>.</p>
-        </div>
-        <div class="formula">Ca²⁺ + 2Cl⁻ → CaCl₂</div>
-      </div>
-    </section>
-
-    <!-- SLIDE 12 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">11 · CÔNG THỨC HÓA HỌC</div>
-        <h2>Nguyên tắc trung hòa điện tích</h2>
-        <p>Trong hợp chất ion, tổng điện tích dương phải bằng tổng độ lớn điện tích âm. Do đó, hợp chất ion thường trung hòa về điện.</p>
-        <div class="grid three">
-          <div class="card green">
-            <h3>Sodium chloride</h3>
-            <div class="formula">NaCl</div>
-            <p>1Na⁺ và 1Cl⁻</p>
-          </div>
-          <div class="card blue">
-            <h3>Magnesium oxide</h3>
-            <div class="formula">MgO</div>
-            <p>1Mg²⁺ và 1O²⁻</p>
-          </div>
-          <div class="card purple">
-            <h3>Calcium chloride</h3>
-            <div class="formula">CaCl₂</div>
-            <p>1Ca²⁺ và 2Cl⁻</p>
-          </div>
-        </div>
-        <div class="callout">
-          <p>Ví dụ: CaCl₂ có tổng điện tích: (+2) + 2 × (−1) = 0.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 13 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">12 · MẠNG TINH THỂ ION</div>
-        <h2>Hợp chất ion không tồn tại dưới dạng từng phân tử riêng biệt</h2>
-        <p>Trong tinh thể ion, các cation và anion sắp xếp luân phiên có trật tự trong không gian, tạo thành mạng tinh thể ion.</p>
-        <div class="grid">
+      <div class="inner">
+        <div class="eyebrow">01 / THE MYSTERY</div>
+        <h2>Thứ gì đang giữ<br><span class="blue-text">muối ăn lại với nhau?</span></h2>
+        <div class="grid2">
           <div>
-            <div class="lattice">
-              <span>Na⁺</span><span>Cl⁻</span><span>Na⁺</span><span>Cl⁻</span>
-              <span>Cl⁻</span><span>Na⁺</span><span>Cl⁻</span><span>Na⁺</span>
-              <span>Na⁺</span><span>Cl⁻</span><span>Na⁺</span><span>Cl⁻</span>
-              <span>Cl⁻</span><span>Na⁺</span><span>Cl⁻</span><span>Na⁺</span>
+            <p class="lead">Một hạt muối nhỏ bé chứa hàng tỷ tỷ ion được sắp xếp theo trật tự.</p>
+            <div class="callout blue">
+              <p>Không có sợi dây nào nối các ion. Vậy điều gì khiến chúng gắn kết?</p>
             </div>
-            <p style="text-align:center;font-size:11px">Minh họa sơ đồ sắp xếp ion (2D)</p>
           </div>
-          <div class="card blue">
-            <h3>Đặc điểm cấu trúc</h3>
-            <ul class="clean">
-              <li>Các ion trái dấu hút nhau.</li>
-              <li>Các ion cùng dấu đẩy nhau.</li>
-              <li>Các ion sắp xếp theo trật tự xác định.</li>
-              <li>Mạng tinh thể được duy trì bởi tương tác tĩnh điện trong toàn mạng.</li>
-            </ul>
+          <div class="panel blue" style="text-align:center">
+            <div style="font-size:65px;animation:float 3s infinite">🧂</div>
+            <h3>NaCl · Sodium chloride</h3>
+            <p>Muối ăn quen thuộc, cấu trúc vi mô đầy bất ngờ.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 14 -->
+    <!-- 03 ATOM -->
     <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">13 · CẤU TRÚC NaCl</div>
-        <h2>Tinh thể sodium chloride</h2>
-        <div class="grid">
-          <div class="card green">
-            <div class="card-icon">💎</div>
-            <h3>Cấu trúc kiểu rock-salt</h3>
-            <p>NaCl có mạng tinh thể kiểu lập phương tâm mặt, trong đó mỗi ion được bao quanh gần nhất bởi 6 ion trái dấu.</p>
-            <div class="big-number">6 : 6</div>
-            <p>Số phối trí của Na⁺ và Cl⁻ đều bằng 6.</p>
+      <div class="inner">
+        <div class="eyebrow">02 / MEET THE ATOM</div>
+        <h2>Trước tiên, hãy nhìn vào <span class="green-text">nguyên tử.</span></h2>
+        <div class="grid2">
+          <div>
+            <p>Nguyên tử trung hòa có số proton bằng số electron. Electron mang điện tích âm và phân bố thành các lớp xung quanh hạt nhân.</p>
+            <div class="grid3">
+              <div class="panel green"><h3>p⁺</h3><p>Proton<br>Điện tích +1</p></div>
+              <div class="panel blue"><h3>e⁻</h3><p>Electron<br>Điện tích −1</p></div>
+              <div class="panel purple"><h3>n⁰</h3><p>Neutron<br>Điện tích 0</p></div>
+            </div>
           </div>
-          <div class="card purple">
-            <div class="card-icon">🔬</div>
-            <h3>Ô mạng cơ sở</h3>
-            <p>Ô mạng lập phương quy ước của NaCl chứa 4 đơn vị công thức NaCl.</p>
-            <div class="big-number">4 NaCl</div>
-            <p>Đây là mô hình cấu trúc không gian, không phải phân tử NaCl riêng lẻ.</p>
+          <div class="atom-scene">
+            <div class="atom-orbit"></div>
+            <div class="atom-nucleus">ATOM</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 OUTER ELECTRONS -->
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">03 / THE KEY PLAYERS</div>
+        <h2>Nhân vật chính là <span class="purple-text">electron lớp ngoài cùng.</span></h2>
+        <p class="lead">Trong quá trình tạo liên kết ion, nguyên tử có thể nhường hoặc nhận electron.</p>
+        <div class="grid2">
+          <div class="panel green">
+            <div class="panel-icon">↗</div>
+            <h3>Nhường electron</h3>
+            <p>Nguyên tử mất electron và trở thành ion dương.</p>
+            <div class="big-equation">M → Mⁿ⁺ + ne⁻</div>
+          </div>
+          <div class="panel purple">
+            <div class="panel-icon">↙</div>
+            <h3>Nhận electron</h3>
+            <p>Nguyên tử nhận electron và trở thành ion âm.</p>
+            <div class="big-equation">X + ne⁻ → Xⁿ⁻</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 CATION -->
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">04 / CATION</div>
+        <h2>Na sẵn sàng <span class="green-text">cho đi một electron.</span></h2>
+        <div class="grid2">
+          <div>
+            <p>Nguyên tử sodium có 11 electron, phân bố 2, 8, 1. Electron ngoài cùng có thể được nhường đi.</p>
+            <div class="big-equation">Na → Na⁺ + e⁻</div>
+            <div class="callout">
+              <p>Na có 11 proton và 10 electron sau khi tạo ion Na⁺. Điện tích tổng cộng là +1.</p>
+            </div>
+          </div>
+          <div class="panel green">
+            <div class="atom-scene">
+              <div class="atom-orbit"></div>
+              <div class="atom-nucleus">Na</div>
+            </div>
+            <div style="text-align:center;margin-top:12px">
+              <span class="pill">2 · 8 · 1</span>
+              <span class="pill blue">11 electrons</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 ANION -->
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">05 / ANION</div>
+        <h2>Cl đang cần thêm <span class="blue-text">một electron.</span></h2>
+        <div class="grid2">
+          <div class="panel blue">
+            <div class="atom-scene">
+              <div class="atom-orbit"></div>
+              <div class="atom-nucleus">Cl</div>
+            </div>
+            <div style="text-align:center;margin-top:12px">
+              <span class="pill blue">2 · 8 · 7</span>
+              <span class="pill purple">17 electrons</span>
+            </div>
+          </div>
+          <div>
+            <p>Nguyên tử chlorine có 17 electron. Khi nhận thêm 1 electron, nó tạo thành ion chloride Cl⁻.</p>
+            <div class="big-equation">Cl + e⁻ → Cl⁻</div>
+            <div class="callout blue">
+              <p>Cl⁻ có 17 proton và 18 electron nên mang điện tích −1.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 INTERACTIVE TRANSFER -->
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">06 / ELECTRON TRANSFER</div>
+        <h2>Khoảnh khắc <span class="purple-text">chuyển giao.</span></h2>
+        <p>Hãy nhấn nút để xem mô phỏng electron chuyển từ sodium sang chlorine.</p>
+        <div class="transfer-scene" id="transferScene">
+          <div class="atom-bubble sodium">Na<small>2 · 8 · 1</small><span class="e-dot"></span></div>
+          <div class="transfer-arrow">→</div>
+          <div class="atom-bubble chlorine">Cl<small>2 · 8 · 7</small></div>
+        </div>
+        <div style="text-align:center;margin-top:16px">
+          <button class="action-btn" onclick="playTransfer()">▶ Mô phỏng chuyển electron</button>
+          <div class="callout purple" style="text-align:left">
+            <p id="transferText">Một electron rời khỏi Na và được Cl tiếp nhận. Kết quả: Na⁺ và Cl⁻.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 DEFINITION -->
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">07 / THE IONIC BOND</div>
+        <h2>Hai điện tích trái dấu.<br><span class="green-text">Một lực hút.</span></h2>
+        <div class="grid2">
+          <div class="panel green" style="text-align:center">
+            <div style="font-size:60px;font-weight:900;color:#438B6A">＋</div>
+            <h3>Cation · Ion dương</h3>
+            <p>Ví dụ: Na⁺, Mg²⁺, Ca²⁺</p>
+          </div>
+          <div class="panel purple" style="text-align:center">
+            <div style="font-size:60px;font-weight:900;color:#8066B3">−</div>
+            <h3>Anion · Ion âm</h3>
+            <p>Ví dụ: Cl⁻, O²⁻, S²⁻</p>
           </div>
         </div>
         <div class="callout blue">
-          <p>Hình minh họa ở slide trước chỉ thể hiện ý tưởng sắp xếp luân phiên trong mặt phẳng; cấu trúc thật của tinh thể là không gian ba chiều.</p>
-        </div>
-      </div>
-    </section>
-<!-- SLIDE BỔ SUNG: VIDEO NUÔI TINH THỂ -->
-<section class="slide">
-  <div class="slide-inner">
-    <div class="kicker">14+ · KHÁM PHÁ THỰC TẾ</div>
-    <h2>Video: Hành trình nuôi tinh thể</h2>
-
-    <p>
-      Từ những chất tan trong dung dịch, các hạt có thể
-      sắp xếp thành cấu trúc tinh thể khi điều kiện thích hợp.
-      Hãy quan sát quá trình phát triển của tinh thể phèn chua!
-    </p>
-
-    <div class="card blue" style="padding:12px">
-      <div style="
-        position:relative;
-        width:100%;
-        aspect-ratio:16/9;
-        overflow:hidden;
-        border-radius:15px;
-        background:#EAF4FC;
-      ">
-        <iframe
-          width="100%"
-          height="100%"
-          src="https://www.youtube.com/embed/VIDEO_ID"
-          title="Video quá trình nuôi tinh thể"
-          frameborder="0"
-          allowfullscreen
-          style="position:absolute;inset:0">
-        </iframe>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card green">
-        <h3>🔬 Quan sát</h3>
-        <p>
-          Tinh thể dần hình thành và phát triển khi các hạt
-          trong dung dịch kết tinh.
-        </p>
-      </div>
-      <div class="card purple">
-        <h3>💡 Liên hệ</h3>
-        <p>
-          Trong tinh thể ion, các ion được sắp xếp có trật tự
-          trong không gian.
-        </p>
-      </div>
-    </div>
-
-    <div class="callout">
-      <p>
-        <b>Câu hỏi:</b> Vì sao các hạt trong tinh thể có thể
-        tạo thành một cấu trúc có trật tự?
-      </p>
-    </div>
-  </div>
-</section>
-
-    <!-- SLIDE 15 -->
-    <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">14 · TÍNH CHẤT VẬT LÍ</div>
-        <h2>Những tính chất đặc trưng của hợp chất ion</h2>
-        <div class="grid three">
-          <div class="card green">
-            <div class="card-icon">🌡️</div>
-            <h3>Nhiệt độ nóng chảy cao</h3>
-            <p>Các ion hút nhau mạnh trong mạng tinh thể nên cần nhiều năng lượng để phá vỡ cấu trúc.</p>
-          </div>
-          <div class="card blue">
-            <div class="card-icon">🧊</div>
-            <h3>Thường ở thể rắn</h3>
-            <p>Nhiều hợp chất ion tồn tại ở trạng thái rắn tinh thể trong điều kiện thường.</p>
-          </div>
-          <div class="card purple">
-            <div class="card-icon">💥</div>
-            <h3>Giòn, dễ vỡ</h3>
-            <p>Khi các lớp ion bị xê dịch, các ion cùng dấu có thể nằm gần nhau và đẩy nhau mạnh.</p>
-          </div>
-        </div>
-        <div class="callout">
-          <p>Không phải mọi hợp chất ion đều có tính chất giống hệt nhau; tính chất cụ thể phụ thuộc vào cấu trúc và thành phần của từng chất.</p>
+          <p><b>Liên kết ion</b> là liên kết được hình thành bởi lực hút tĩnh điện giữa các ion mang điện tích trái dấu.</p>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 16 -->
+    <!-- 09 FORMATION -->
     <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">15 · KHẢ NĂNG DẪN ĐIỆN</div>
-        <h2>Khi nào hợp chất ion dẫn điện?</h2>
-        <div class="grid">
-          <div class="card purple">
-            <div class="card-icon">🧂</div>
-            <h3>Ở trạng thái rắn</h3>
-            <p>Các ion bị giữ tại vị trí xác định trong mạng tinh thể, không thể chuyển động tự do để tải điện.</p>
-            <span class="tag purple">Không dẫn điện</span>
+      <div class="inner">
+        <div class="eyebrow">08 / FORMATION OF NaCl</div>
+        <h2>Từ hai nguyên tử đến <span class="blue-text">NaCl.</span></h2>
+        <div class="grid3">
+          <div class="panel green">
+            <div class="panel-icon">01</div>
+            <h3>Nhường electron</h3>
+            <p>Na → Na⁺ + e⁻</p>
           </div>
-          <div class="card green">
-            <div class="card-icon">💧</div>
-            <h3>Khi nóng chảy hoặc tan trong nước</h3>
-            <p>Các ion có thể chuyển động tương đối tự do và dịch chuyển về các điện cực trái dấu.</p>
-            <span class="tag">Có thể dẫn điện</span>
+          <div class="panel blue">
+            <div class="panel-icon">02</div>
+            <h3>Nhận electron</h3>
+            <p>Cl + e⁻ → Cl⁻</p>
+          </div>
+          <div class="panel purple">
+            <div class="panel-icon">03</div>
+            <h3>Hút tĩnh điện</h3>
+            <p>Na⁺ + Cl⁻ → NaCl</p>
           </div>
         </div>
-        <div class="callout blue">
-          <p>Ví dụ: NaCl rắn không dẫn điện, nhưng NaCl nóng chảy hoặc dung dịch NaCl có thể dẫn điện.</p>
+        <div style="text-align:center;margin-top:22px">
+          <div class="big-equation">2Na + Cl₂ → 2NaCl</div>
+          <p class="mini">Phương trình phản ứng tổng quát.</p>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 17 -->
+    <!-- 10 FORMULA -->
     <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">16 · LIÊN HỆ THỰC TIỄN</div>
-        <h2>Hợp chất ion quanh chúng ta</h2>
-        <div class="grid three">
-          <div class="card green">
-            <div class="card-icon">🧂</div>
+      <div class="inner">
+        <div class="eyebrow">09 / FORMULA LOGIC</div>
+        <h2>Làm sao biết <span class="purple-text">công thức hợp chất ion?</span></h2>
+        <p>Nguyên tắc quan trọng: tổng điện tích dương phải bằng tổng độ lớn điện tích âm.</p>
+        <div class="grid3">
+          <div class="panel green">
             <h3>NaCl</h3>
-            <p>Muối ăn, nguyên liệu quan trọng trong chế biến thực phẩm và nhiều ngành công nghiệp.</p>
+            <div class="big-equation">+1 − 1 = 0</div>
+            <p>1 Na⁺ và 1 Cl⁻</p>
           </div>
-          <div class="card blue">
-            <div class="card-icon">🧊</div>
-            <h3>CaCl₂</h3>
-            <p>Được sử dụng làm chất hút ẩm và trong một số ứng dụng xử lí băng tuyết.</p>
-          </div>
-          <div class="card purple">
-            <div class="card-icon">🔥</div>
+          <div class="panel blue">
             <h3>MgO</h3>
-            <p>Có nhiệt độ nóng chảy cao, được sử dụng làm vật liệu chịu lửa.</p>
+            <div class="big-equation">+2 − 2 = 0</div>
+            <p>1 Mg²⁺ và 1 O²⁻</p>
+          </div>
+          <div class="panel purple">
+            <h3>CaCl₂</h3>
+            <div class="big-equation">+2 − 2 = 0</div>
+            <p>1 Ca²⁺ và 2 Cl⁻</p>
           </div>
         </div>
         <div class="callout">
-          <p>Việc hiểu liên kết ion giúp giải thích nhiều tính chất của vật liệu và ứng dụng của chúng trong đời sống, sản xuất.</p>
+          <p>Hợp chất ion có tổng điện tích bằng 0, vì vậy công thức phản ánh tỉ lệ số ion tối giản trong tinh thể.</p>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 18 -->
+    <!-- 11 CRYSTAL -->
     <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">17 · TỔNG KẾT</div>
-        <h2>Hệ thống hóa kiến thức</h2>
-        <div class="steps">
-          <div class="step">
-            <div class="step-number">1</div>
-            <h3>Tạo ion</h3>
-            <p>Nguyên tử nhường hoặc nhận electron để trở thành ion.</p>
+      <div class="inner">
+        <div class="eyebrow">10 / CRYSTAL STRUCTURE</div>
+        <h2>Không phải từng cặp riêng lẻ.<br><span class="green-text">Đó là cả một mạng lưới.</span></h2>
+        <div class="grid2">
+          <div>
+            <p>Trong tinh thể ion, các cation và anion sắp xếp luân phiên có trật tự trong không gian, tạo thành mạng tinh thể.</p>
+            <div class="callout blue">
+              <p>Trong cấu trúc NaCl, mỗi Na⁺ có 6 Cl⁻ gần nhất và mỗi Cl⁻ có 6 Na⁺ gần nhất.</p>
+            </div>
           </div>
-          <div class="step">
-            <div class="step-number">2</div>
-            <h3>Tạo liên kết</h3>
-            <p>Các ion trái dấu hút nhau bằng lực hút tĩnh điện.</p>
-          </div>
-          <div class="step">
-            <div class="step-number">3</div>
-            <h3>Tạo tinh thể</h3>
-            <p>Các ion sắp xếp có trật tự thành mạng tinh thể ion.</p>
+          <div class="cube-wrap">
+            <div class="cube">
+              <div class="face front"><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span></div>
+              <div class="face back"><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span></div>
+              <div class="face right"><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span></div>
+              <div class="face left"><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span></div>
+              <div class="face topface"><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span></div>
+              <div class="face bottomface"><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span><span>Na</span><span>Cl</span></div>
+            </div>
           </div>
         </div>
-        <div class="callout purple">
-          <p><b>Ba ý quan trọng nhất:</b> Sự hình thành ion – Bản chất liên kết ion – Cấu trúc và tính chất hợp chất ion.</p>
-        </div>
-        <div style="text-align:center;margin-top:20px">
-          <span class="tag">🧠 READY FOR QUIZ?</span>
+        <p class="mini">Mô hình 3D minh họa sự sắp xếp luân phiên, không phải mô hình tinh thể NaCl theo đúng tỉ lệ nguyên tử.</p>
+      </div>
+    </section>
+
+    <!-- 12 CRYSTAL VIDEO -->
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">11 / CRYSTAL IN REAL LIFE</div>
+        <h2>Nhìn tinh thể <span class="blue-text">lớn lên.</span></h2>
+        <div class="grid2">
+          <div>
+            <p class="lead">Một tinh thể không xuất hiện ngẫu nhiên. Các hạt sắp xếp có trật tự khi chất kết tinh hình thành.</p>
+            <div class="callout purple">
+              <p><b>Quan sát:</b> Hình dạng tinh thể, sự phát triển theo thời gian và cách các mặt tinh thể xuất hiện.</p>
+            </div>
+            <p class="mini">Video minh họa quá trình kết tinh muối ăn, không phải video mô phỏng mạng NaCl ở cấp độ ion.</p>
+            <a href="https://www.youtube.com/watch?v=0g7qYPZHf0A" target="_blank" rel="noopener" style="font-size:11px;color:#397FA9;font-weight:900">Mở video trực tiếp trên YouTube ↗</a>
+          </div>
+          <div>
+            <div class="video-frame">
+              <iframe
+                src="[https://www.youtube-nocookie.com/embed/0g7qYPZHf0A?rel=0](https://www.youtube-nocookie.com/embed/cfZ6gTTWKI0?rel=0)"
+                title="Salt crystal growth time lapse"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+              <div class="video-placeholder" id="videoFallback">
+                <div style="font-size:42px">💎</div>
+                <h3>Video không thể tải trong khung này</h3>
+                <p>Hãy mở video bằng nút bên cạnh để xem trên YouTube.</p>
+                <a href="https://www.youtube.com/watch?v=0g7qYPZHf0A" target="_blank" rel="noopener">Mở video ↗</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 19 -->
+    <!-- 13 PROPERTIES -->
     <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">18 · THỬ THÁCH KIẾN THỨC</div>
-        <h2>Mini Quiz – Phần 1</h2>
-        <p>Chọn đáp án đúng cho mỗi câu hỏi. Hãy thử tự trả lời trước khi xem kết quả nhé!</p>
-        <div id="quizA"></div>
-        <div class="quiz-result" id="resultA"></div>
-        <button class="nav-btn primary" onclick="checkQuiz('A')">Kiểm tra đáp án</button>
+      <div class="inner">
+        <div class="eyebrow">12 / MATERIAL PROPERTIES</div>
+        <h2>Vì sao tinh thể ion <span class="green-text">cứng nhưng giòn?</span></h2>
+        <div class="grid3">
+          <div class="panel green">
+            <div class="panel-icon">🌡</div>
+            <h3>Nhiệt độ nóng chảy cao</h3>
+            <p>Lực hút tĩnh điện trong mạng tinh thể thường mạnh, cần nhiều năng lượng để phá vỡ cấu trúc.</p>
+          </div>
+          <div class="panel blue">
+            <div class="panel-icon">💎</div>
+            <h3>Dạng tinh thể</h3>
+            <p>Nhiều hợp chất ion tồn tại ở trạng thái rắn, có cấu trúc tinh thể.</p>
+          </div>
+          <div class="panel purple">
+            <div class="panel-icon">✧</div>
+            <h3>Tính giòn</h3>
+            <p>Khi các lớp ion lệch nhau, các ion cùng dấu có thể nằm cạnh nhau và đẩy nhau.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SLIDE 20 -->
+    <!-- 14 CONDUCTIVITY -->
     <section class="slide">
-      <div class="slide-inner">
-        <div class="kicker">19 · THỬ THÁCH KIẾN THỨC</div>
-        <h2>Mini Quiz – Phần 2</h2>
-        <p>Hoàn thành ba câu cuối để tổng kết bài học!</p>
-        <div id="quizB"></div>
-        <div class="quiz-result" id="resultB"></div>
-        <button class="nav-btn primary" onclick="checkQuiz('B')">Kiểm tra đáp án</button>
-        <button class="nav-btn" onclick="resetQuiz()">Làm lại bài quiz</button>
+      <div class="inner">
+        <div class="eyebrow">13 / ELECTRICAL CONDUCTIVITY</div>
+        <h2>Muối có dẫn điện không?</h2>
+        <div class="grid2">
+          <div class="panel purple">
+            <div style="font-size:45px">🧊</div>
+            <h3>NaCl rắn</h3>
+            <p>Các ion bị giữ tại vị trí xác định trong mạng tinh thể, không thể chuyển động tự do.</p>
+            <span class="pill purple">Không dẫn điện</span>
+          </div>
+          <div class="panel green">
+            <div style="font-size:45px">💧</div>
+            <h3>NaCl nóng chảy hoặc dung dịch</h3>
+            <p>Các ion có thể chuyển động và tải điện tích qua môi trường.</p>
+            <span class="pill">Có thể dẫn điện</span>
+          </div>
+        </div>
         <div class="callout blue">
-          <p><b>Cảm ơn thầy cô và các bạn đã lắng nghe!</b> Hy vọng bài học giúp mọi người hiểu rõ hơn về liên kết ion.</p>
+          <p>Điểm mấu chốt không phải là có ion hay không, mà là ion có thể chuyển động hay không.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- 15 APPLICATIONS -->
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">14 / BEYOND THE CLASSROOM</div>
+        <h2>Liên kết ion ở <span class="purple-text">khắp quanh ta.</span></h2>
+        <div class="grid3">
+          <div class="panel green">
+            <div style="font-size:38px">🧂</div>
+            <h3>NaCl</h3>
+            <p>Muối ăn, nguyên liệu quan trọng trong chế biến thực phẩm và công nghiệp.</p>
+          </div>
+          <div class="panel blue">
+            <div style="font-size:38px">🧊</div>
+            <h3>CaCl₂</h3>
+            <p>Được dùng làm chất hút ẩm và trong một số ứng dụng xử lí băng tuyết.</p>
+          </div>
+          <div class="panel purple">
+            <div style="font-size:38px">🔥</div>
+            <h3>MgO</h3>
+            <p>Vật liệu chịu lửa nhờ nhiệt độ nóng chảy cao.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 RECAP -->
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">15 / THE BIG PICTURE</div>
+        <h2>Ba bước để hiểu <span class="green-text">liên kết ion.</span></h2>
+        <div class="grid3">
+          <div class="panel green">
+            <div class="panel-icon">01</div>
+            <h3>Tạo ion</h3>
+            <p>Nhường hoặc nhận electron để tạo ion dương và ion âm.</p>
+          </div>
+          <div class="panel blue">
+            <div class="panel-icon">02</div>
+            <h3>Hút tĩnh điện</h3>
+            <p>Các ion mang điện tích trái dấu hút nhau.</p>
+          </div>
+          <div class="panel purple">
+            <div class="panel-icon">03</div>
+            <h3>Tạo tinh thể</h3>
+            <p>Các ion sắp xếp có trật tự trong không gian.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <p>Ghi nhớ: Liên kết ion không chỉ là một cặp ion hút nhau; trong tinh thể, tương tác tĩnh điện tồn tại trong toàn mạng.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 QUIZ -->
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">16 / FINAL CHALLENGE</div>
+        <h2>Kiểm tra kiến thức.</h2>
+        <p>Chọn đáp án đúng. Mỗi câu trả lời đúng được 1 điểm.</p>
+        <div class="quiz" id="quiz"></div>
+        <div class="result" id="result"></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="action-btn" onclick="submitQuiz()">Kiểm tra kết quả</button>
+          <button class="action-btn secondary" onclick="resetQuiz()">Làm lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 END -->
+    <section class="slide">
+      <div class="decor a"></div><div class="decor b"></div>
+      <div class="inner" style="text-align:center;align-items:center">
+        <div class="hero-core" style="width:90px;font-size:30px;margin-bottom:22px">✦</div>
+        <div class="eyebrow">END OF PRESENTATION</div>
+        <h1 style="font-size:clamp(40px,6vw,78px)">THE INVISIBLE<br><span class="purple-text">FORCE.</span></h1>
+        <div class="accent-line"></div>
+        <p class="lead" style="text-align:center">Từ những hạt vô hình, thế giới vật chất tạo nên những cấu trúc kỳ diệu.</p>
+        <div style="margin-top:20px">
+          <span class="pill">THANK YOU</span>
+          <span class="pill blue">CHEMISTRY 10</span>
+          <span class="pill purple">IONIC BOND</span>
+        </div>
+        <p class="mini" style="margin-top:25px">CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE</p>
+        <button class="action-btn" style="margin-top:15px" onclick="go(0)">↻ Xem lại từ đầu</button>
       </div>
     </section>
 
   </main>
 
-  <footer class="footer">
-    <div class="slide-count" id="counter">01 / 20</div>
-    <div class="slide-dots" id="dots"></div>
-    <div class="nav-buttons">
-      <button class="nav-btn" id="prev" onclick="changeSlide(-1)">← Trước</button>
-      <button class="nav-btn primary" id="next" onclick="changeSlide(1)">Tiếp theo →</button>
+  <footer class="bottom">
+    <div class="slide-count" id="counter">01 / 18</div>
+    <div class="dots" id="dots"></div>
+    <div class="nav">
+      <button id="prev" onclick="move(-1)">← Trước</button>
+      <button class="next" id="next" onclick="move(1)">Tiếp theo →</button>
     </div>
   </footer>
-
 </div>
 
 <script>
-const slides = document.querySelectorAll('.slide');
-let current = 0;
+const slides=[...document.querySelectorAll('.slide')];
+let index=0;
+const progress=document.getElementById('progress');
+const counter=document.getElementById('counter');
+const dots=document.getElementById('dots');
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
 
-const progress = document.getElementById('progress');
-const counter = document.getElementById('counter');
-const dots = document.getElementById('dots');
-const prev = document.getElementById('prev');
-const next = document.getElementById('next');
-
-slides.forEach((slide, index) => {
-  const dot = document.createElement('span');
-  dot.className = 'dot' + (index === 0 ? ' active' : '');
-  dot.title = 'Slide ' + (index + 1);
-  dot.addEventListener('click', () => goToSlide(index));
-  dots.appendChild(dot);
+slides.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.className='dot'+(i===0?' active':'');
+  b.title='Slide '+(i+1);
+  b.onclick=()=>go(i);
+  dots.appendChild(b);
 });
 
-function updateSlide() {
-  slides.forEach((slide, index) => {
-    slide.classList.toggle('active', index === current);
+function update(){
+  slides.forEach((s,i)=>{
+    s.classList.toggle('active',i===index);
   });
-
-  document.querySelectorAll('.dot').forEach((dot, index) => {
-    dot.classList.toggle('active', index === current);
+  [...dots.children].forEach((d,i)=>{
+    d.classList.toggle('active',i===index);
   });
-
-  progress.style.width = ((current + 1) / slides.length * 100) + '%';
-  counter.textContent =
-    String(current + 1).padStart(2, '0') + ' / ' +
-    String(slides.length).padStart(2, '0');
-
-  prev.disabled = current === 0;
-  next.disabled = current === slides.length - 1;
+  progress.style.width=((index+1)/slides.length*100)+'%';
+  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  prev.disabled=index===0;
+  next.disabled=index===slides.length-1;
 }
 
-function changeSlide(step) {
-  current = Math.max(0, Math.min(slides.length - 1, current + step));
-  updateSlide();
+function go(i){
+  index=Math.max(0,Math.min(slides.length-1,i));
+  update();
 }
+function move(n){go(index+n)}
 
-function goToSlide(index) {
-  current = Math.max(0, Math.min(slides.length - 1, index));
-  updateSlide();
-}
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowRight' || event.key === ' ') {
-    event.preventDefault();
-    changeSlide(1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){
+    if(e.target.tagName==='BUTTON')return;
+    e.preventDefault();move(1);
   }
-
-  if (event.key === 'ArrowLeft') {
-    changeSlide(-1);
-  }
-
-  if (event.key === 'Home') goToSlide(0);
-  if (event.key === 'End') goToSlide(slides.length - 1);
+  if(e.key==='ArrowLeft')move(-1);
+  if(e.key==='Home')go(0);
+  if(e.key==='End')go(slides.length-1);
 });
 
-function toggleFullscreen() {
-  if (!document.fullscreenElement) {
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
     document.documentElement.requestFullscreen?.();
-  } else {
+  }else{
     document.exitFullscreen?.();
   }
 }
 
-/* QUIZ DATA */
-const questions = {
-  A: [
-    {
-      q: 'Câu 1. Ion dương được hình thành khi nguyên tử:',
-      options: [
-        'A. Nhận thêm electron',
-        'B. Nhường electron',
-        'C. Nhận thêm proton',
-        'D. Nhường neutron'
-      ],
-      answer: 1,
-      explain: 'Ion dương hình thành khi nguyên tử nhường một hay nhiều electron.'
-    },
-    {
-      q: 'Câu 2. Nguyên tử chlorine nhận 1 electron sẽ tạo thành:',
-      options: [
-        'A. Cl⁺',
-        'B. Cl²⁺',
-        'C. Cl⁻',
-        'D. Cl²⁻'
-      ],
-      answer: 2,
-      explain: 'Chlorine nhận 1 electron nên tạo thành ion Cl⁻.'
-    },
-    {
-      q: 'Câu 3. Bản chất của liên kết ion là:',
-      options: [
-        'A. Sự dùng chung electron',
-        'B. Lực hút tĩnh điện giữa các ion trái dấu',
-        'C. Lực hút giữa các nguyên tử trung hòa',
-        'D. Sự góp chung proton'
-      ],
-      answer: 1,
-      explain: 'Liên kết ion được hình thành bởi lực hút tĩnh điện giữa các ion trái dấu.'
-    }
-  ],
-  B: [
-    {
-      q: 'Câu 4. Công thức hợp chất tạo bởi Ca²⁺ và Cl⁻ là:',
-      options: [
-        'A. CaCl',
-        'B. Ca₂Cl',
-        'C. CaCl₂',
-        'D. Ca₂Cl₂'
-      ],
-      answer: 2,
-      explain: 'Một Ca²⁺ kết hợp với hai Cl⁻ để tổng điện tích bằng 0.'
-    },
-    {
-      q: 'Câu 5. NaCl rắn không dẫn điện vì:',
-      options: [
-        'A. Không có ion',
-        'B. Các ion không thể chuyển động tự do',
-        'C. Không có electron trong chất',
-        'D. NaCl không mang điện tích tổng cộng'
-      ],
-      answer: 1,
-      explain: 'Trong tinh thể rắn, các ion bị giữ tại vị trí xác định trong mạng tinh thể.'
-    },
-    {
-      q: 'Câu 6. Tinh thể ion được duy trì chủ yếu nhờ:',
-      options: [
-        'A. Liên kết cộng hóa trị',
-        'B. Liên kết kim loại',
-        'C. Lực hút tĩnh điện giữa các ion',
-        'D. Lực hấp dẫn giữa các phân tử'
-      ],
-      answer: 2,
-      explain: 'Lực hút tĩnh điện giữa các ion trái dấu duy trì cấu trúc mạng tinh thể.'
-    }
-  ]
-};
+function playTransfer(){
+  const scene=document.getElementById('transferScene');
+  const text=document.getElementById('transferText');
+  scene.classList.remove('playing');
+  void scene.offsetWidth;
+  scene.classList.add('playing');
+  text.textContent='Electron đang được chuyển từ Na sang Cl... Sau quá trình này, Na⁺ và Cl⁻ được hình thành.';
+  setTimeout(()=>{
+    text.textContent='Hoàn tất! Na nhường 1 electron tạo Na⁺; Cl nhận 1 electron tạo Cl⁻. Hai ion trái dấu hút nhau.';
+    scene.classList.remove('playing');
+  },1500);
+}
 
-const selectedAnswers = { A: {}, B: {} };
-const checked = { A: false, B: false };
+/* QUIZ */
+const quizData=[
+ {q:'1. Ion dương được hình thành khi nguyên tử...',a:['Nhận electron','Nhường electron','Nhận proton','Mất neutron'],c:1,e:'Nhường electron làm nguyên tử có số electron ít hơn số proton.'},
+ {q:'2. Chlorine nhận thêm 1 electron tạo thành...',a:['Cl⁺','Cl²⁺','Cl⁻','Cl²⁻'],c:2,e:'Cl nhận 1 electron nên mang điện tích −1.'},
+ {q:'3. Bản chất liên kết ion là...',a:['Dùng chung electron','Hút tĩnh điện giữa ion trái dấu','Hút giữa nguyên tử trung hòa','Góp chung proton'],c:1,e:'Liên kết ion là lực hút tĩnh điện giữa các ion trái dấu.'},
+ {q:'4. Công thức tạo bởi Ca²⁺ và Cl⁻ là...',a:['CaCl','Ca₂Cl','CaCl₂','Ca₂Cl₂'],c:2,e:'Một Ca²⁺ cần hai Cl⁻ để trung hòa điện tích.'},
+ {q:'5. NaCl rắn không dẫn điện vì...',a:['Không có ion','Ion không chuyển động tự do','Không có electron','Không có điện tích'],c:1,e:'Các ion nằm ở vị trí xác định trong mạng tinh thể.'},
+ {q:'6. Tinh thể ion được duy trì chủ yếu bởi...',a:['Liên kết cộng hóa trị','Liên kết kim loại','Lực hút tĩnh điện','Lực hấp dẫn'],c:2,e:'Lực hút tĩnh điện giữa các ion trái dấu duy trì mạng tinh thể.'}
+];
 
-function renderQuiz(group) {
-  const container = document.getElementById('quiz' + group);
-  container.innerHTML = '';
+let answers={};
+let submitted=false;
 
-  questions[group].forEach((question, qi) => {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'quiz-question';
-
-    const heading = document.createElement('h3');
-    heading.textContent = question.q;
-    wrapper.appendChild(heading);
-
-    question.options.forEach((option, oi) => {
-      const button = document.createElement('button');
-      button.className = 'option';
-      button.textContent = option;
-
-      if (selectedAnswers[group][qi] === oi) {
-        button.classList.add('selected');
+function renderQuiz(){
+  const root=document.getElementById('quiz');
+  root.innerHTML='';
+  quizData.forEach((q,i)=>{
+    const box=document.createElement('div');
+    box.className='question';
+    const title=document.createElement('h3');
+    title.textContent=q.q;
+    box.appendChild(title);
+    q.a.forEach((a,j)=>{
+      const b=document.createElement('button');
+      b.className='answer';
+      b.textContent=String.fromCharCode(65+j)+'. '+a;
+      if(answers[i]===j)b.classList.add('selected');
+      if(submitted){
+        b.disabled=true;
+        if(j===q.c)b.classList.add('good');
+        else if(answers[i]===j)b.classList.add('bad');
       }
-
-      if (checked[group]) {
-        button.disabled = true;
-        if (oi === question.answer) button.classList.add('correct');
-        if (selectedAnswers[group][qi] === oi && oi !== question.answer) {
-          button.classList.add('wrong');
-        }
-      }
-
-      button.addEventListener('click', () => {
-        if (checked[group]) return;
-        selectedAnswers[group][qi] = oi;
-        renderQuiz(group);
-      });
-
-      wrapper.appendChild(button);
+      b.onclick=()=>{
+        if(submitted)return;
+        answers[i]=j;
+        renderQuiz();
+      };
+      box.appendChild(b);
     });
-
-    if (checked[group]) {
-      const feedback = document.createElement('div');
-      feedback.className = 'feedback';
-      feedback.textContent =
-        (selectedAnswers[group][qi] === question.answer ? '✓ Chính xác! ' : '✗ Chưa đúng. ') +
-        question.explain;
-      feedback.style.color =
-        selectedAnswers[group][qi] === question.answer ? '#438B6A' : '#B46C6C';
-      wrapper.appendChild(feedback);
+    if(submitted){
+      const feedback=document.createElement('div');
+      feedback.className='quiz-feedback';
+      feedback.style.color=answers[i]===q.c?'#397C5C':'#A75D68';
+      feedback.textContent=(answers[i]===q.c?'✓ Chính xác! ':'✗ Chưa đúng. ')+q.e;
+      box.appendChild(feedback);
     }
-
-    container.appendChild(wrapper);
+    root.appendChild(box);
   });
 }
 
-function checkQuiz(group) {
-  if (checked[group]) return;
-
-  const total = questions[group].length;
-  const answered = Object.keys(selectedAnswers[group]).length;
-
-  if (answered < total) {
-    alert('Bạn hãy chọn đáp án cho tất cả câu hỏi trước nhé!');
+function submitQuiz(){
+  if(submitted)return;
+  if(Object.keys(answers).length<quizData.length){
+    alert('Bạn hãy trả lời tất cả câu hỏi nhé!');
     return;
   }
-
-  checked[group] = true;
-  let score = 0;
-
-  questions[group].forEach((q, i) => {
-    if (selectedAnswers[group][i] === q.answer) score++;
-  });
-
-  renderQuiz(group);
-
-  const result = document.getElementById('result' + group);
-  result.style.display = 'block';
-  result.textContent =
-    '🎉 Bạn trả lời đúng ' + score + '/' + total + ' câu! ' +
-    (score === total ? 'Xuất sắc!' : 'Hãy xem lại phần giải thích nhé.');
+  submitted=true;
+  const score=quizData.filter((q,i)=>answers[i]===q.c).length;
+  renderQuiz();
+  const result=document.getElementById('result');
+  result.style.display='block';
+  result.textContent='Bạn đạt '+score+'/6 điểm! '+(score===6?'Xuất sắc!':score>=4?'Rất tốt! Hãy xem lại các câu chưa đúng nhé.':'Hãy ôn tập thêm và thử lại nhé!');
 }
 
-function resetQuiz() {
-  selectedAnswers.A = {};
-  selectedAnswers.B = {};
-  checked.A = false;
-  checked.B = false;
-
-  ['A', 'B'].forEach(group => {
-    document.getElementById('result' + group).style.display = 'none';
-    renderQuiz(group);
-  });
-
-  goToSlide(18);
+function resetQuiz(){
+  answers={};
+  submitted=false;
+  document.getElementById('result').style.display='none';
+  renderQuiz();
 }
 
-renderQuiz('A');
-renderQuiz('B');
-updateSlide();
+renderQuiz();
+update();
 </script>
 </body>
 </html>
